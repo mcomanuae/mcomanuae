@@ -605,6 +605,7 @@
           <p id="modal-category" class="text-blue-600 font-medium"></p>
         </div>
         <button id="close-modal" type="button" aria-label="Close viewer"
+          onclick="closePhotoModal()"
           class="text-gray-500 hover:text-gray-900 text-3xl leading-none px-2">×</button>
       </div>
 
@@ -1078,25 +1079,26 @@ function openPhotoModal(photo) {
   const deleteSection = $('admin-delete-section');
   const deleteButton = $('delete-photo-btn');
 
-  const isVideo = (photo.media_type || 'image') === 'video';
+  if (!image || !video || !modal || !deleteSection || !deleteButton) {
+    console.error('Photo modal elements are missing from the page.');
+    return;
+  }
+
+  const isVideo = photo.media_type === 'video';
 
   $('modal-title').textContent = photo.photo_title || '';
   $('modal-category').textContent = photo.photo_category || '';
-  $('modal-description').textContent =
-    photo.photo_description || 'No description available';
-  $('modal-location').textContent =
-    photo.photo_location ? '📍 ' + photo.photo_location : '';
-  $('modal-date').textContent =
-    photo.created_at
-      ? 'Added: ' + new Date(photo.created_at).toLocaleDateString()
-      : '';
+  $('modal-description').textContent = photo.photo_description || 'No description available';
+  $('modal-location').textContent = photo.photo_location ? '📍 ' + photo.photo_location : '';
+  $('modal-date').textContent = photo.created_at
+    ? 'Added: ' + new Date(photo.created_at).toLocaleDateString()
+    : '';
 
   currentPhotoForDeletion = photo;
 
   if (isVideo) {
     image.classList.add('hidden');
     image.removeAttribute('src');
-
     video.src = photo.photo_url || '';
     video.classList.remove('hidden');
     video.load();
@@ -1105,40 +1107,80 @@ function openPhotoModal(photo) {
     video.removeAttribute('src');
     video.load();
     video.classList.add('hidden');
-
     image.src = photo.photo_url || '';
     image.alt = photo.photo_title || 'Majan Cooling work photo';
     image.classList.remove('hidden');
   }
 
-  if (currentAdminUser) {
-    deleteSection.style.display = 'flex';
-    deleteButton.style.display = 'inline-flex';
-    deleteButton.textContent = isVideo ? 'Delete Video' : 'Delete Photo';
-    deleteButton.dataset.confirm = 'no';
-    deleteButton.disabled = false;
-  } else {
-    deleteSection.style.display = 'none';
-  }
+  // Only a real authenticated Supabase user sees the delete control.
+  const canDelete = Boolean(currentAdminUser && currentAdminUser.id);
+  deleteSection.style.display = canDelete ? 'flex' : 'none';
+  deleteButton.style.display = canDelete ? 'inline-flex' : 'none';
+  deleteButton.textContent = isVideo ? 'Delete Video' : 'Delete Photo';
+  deleteButton.dataset.confirm = 'no';
+  deleteButton.disabled = false;
 
+  // Explicit display control avoids any Tailwind hidden/flex class conflict.
+  modal.style.display = 'flex';
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
 
-   
 function closePhotoModal() {
-  $('photo-modal').classList.add('hidden');
-
+  const modal = $('photo-modal');
   const video = $('modal-video');
+
   if (video) {
     video.pause();
     video.removeAttribute('src');
     video.load();
   }
 
+  if (modal) {
+    modal.style.display = 'none';
+    modal.classList.add('hidden');
+  }
+
   document.body.style.overflow = '';
   currentPhotoForDeletion = null;
 }
+
+    async function signInAdmin(event) {
+      event.preventDefault();
+
+      if (!supabaseClient) {
+        setMessage($('admin-auth-message'), 'Supabase is not configured. Check the Supabase URL and anon key.', 'error');
+        return;
+      }
+
+      const email = $('admin-email').value.trim();
+      const password = $('admin-password').value;
+      const button = $('admin-login-button');
+
+      button.disabled = true;
+      button.textContent = 'Signing in…';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        showAdminControls(data.user);
+        setMessage($('admin-auth-message'), 'Signed in successfully.', 'success');
+        $('admin-login-form').reset();
+        await loadPhotos();
+        await loadBookings();
+      } catch (err) {
+        console.error('Admin sign-in failed:', err);
+        setMessage($('admin-auth-message'), 'Sign-in failed: ' + (err.message || 'Check the email and password.'), 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Sign in';
+      }
+    }
 
     async function signOutAdmin() {
       if (supabaseClient) await supabaseClient.auth.signOut();
@@ -1289,10 +1331,12 @@ function closePhotoModal() {
       $('admin-logout-btn').addEventListener('click', signOutAdmin);
       $('photo-form').addEventListener('submit', uploadPhoto);
       $('contact-form').addEventListener('submit', submitBooking);
-      $('delete-photo-btn').addEventListener('click', deletePhoto);
-      $('refresh-bookings-btn').addEventListener('click', loadBookings);
-      $('close-modal').addEventListener('click', closePhotoModal);
-      $('photo-modal').addEventListener('click', e => { if (e.target === $('photo-modal')) closePhotoModal(); });
+      $('delete-photo-btn')?.addEventListener('click', deletePhoto);
+      $('refresh-bookings-btn')?.addEventListener('click', loadBookings);
+      $('close-modal')?.addEventListener('click', closePhotoModal);
+      $('photo-modal')?.addEventListener('click', e => {
+        if (e.target === $('photo-modal')) closePhotoModal();
+      });
 
       // Mobile menu
       const mobileMenuButton = $('mobile-menu-button'); const mobileMenu = $('mobile-menu');
