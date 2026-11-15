@@ -1068,32 +1068,24 @@
     }
 
     
-async function openPhotoModal(photo) {
-  $('modal-title').textContent = photo.photo_title || '';
-  $('modal-category').textContent = photo.photo_category || '';
+
+function openPhotoModal(photo) {
+  if (!photo) return;
+
+  const image = $('modal-image');
+  const video = $('modal-video');
+  const modal = $('photo-modal');
+  const deleteSection = $('admin-delete-section');
+  const deleteButton = $('delete-photo-btn');
 
   const isVideo = (photo.media_type || 'image') === 'video';
 
-  $('modal-image').classList.toggle('hidden', isVideo);
-  $('modal-video').classList.toggle('hidden', !isVideo);
-
-  if (isVideo) {
-    $('modal-video').src = photo.photo_url || '';
-    $('modal-video').load();
-    $('modal-image').removeAttribute('src');
-  } else {
-    $('modal-image').src = photo.photo_url || '';
-    $('modal-image').alt = photo.photo_title || '';
-    $('modal-video').pause();
-    $('modal-video').removeAttribute('src');
-  }
-
+  $('modal-title').textContent = photo.photo_title || '';
+  $('modal-category').textContent = photo.photo_category || '';
   $('modal-description').textContent =
     photo.photo_description || 'No description available';
-
   $('modal-location').textContent =
     photo.photo_location ? '📍 ' + photo.photo_location : '';
-
   $('modal-date').textContent =
     photo.created_at
       ? 'Added: ' + new Date(photo.created_at).toLocaleDateString()
@@ -1101,47 +1093,52 @@ async function openPhotoModal(photo) {
 
   currentPhotoForDeletion = photo;
 
-  // Refresh the Supabase authentication session
-  if (supabaseClient) {
-    const { data, error } = await supabaseClient.auth.getSession();
+  if (isVideo) {
+    image.classList.add('hidden');
+    image.removeAttribute('src');
 
-    if (!error) {
-      currentAdminUser = data?.session?.user || null;
-    }
+    video.src = photo.photo_url || '';
+    video.classList.remove('hidden');
+    video.load();
+  } else {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.classList.add('hidden');
+
+    image.src = photo.photo_url || '';
+    image.alt = photo.photo_title || 'Majan Cooling work photo';
+    image.classList.remove('hidden');
   }
 
-  // Show the delete button only to an authenticated admin
-  const deleteSection = $('admin-delete-section');
-  const deleteButton = $('delete-photo-btn');
-
   if (currentAdminUser) {
-    deleteSection.classList.remove('hidden');
     deleteSection.style.display = 'flex';
     deleteButton.style.display = 'inline-flex';
-    deleteButton.textContent =
-      isVideo ? 'Delete Video' : 'Delete Photo';
+    deleteButton.textContent = isVideo ? 'Delete Video' : 'Delete Photo';
     deleteButton.dataset.confirm = 'no';
+    deleteButton.disabled = false;
   } else {
     deleteSection.style.display = 'none';
   }
 
-  $('photo-modal').classList.remove('hidden');
+  modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
-   
-    function closePhotoModal() { $('photo-modal').classList.add('hidden'); document.body.style.overflow = ''; if ($('modal-video')) { $('modal-video').pause(); $('modal-video').removeAttribute('src'); } currentPhotoForDeletion = null; }
 
-    async function signInAdmin(event) {
-      event.preventDefault();
-      if (!supabaseClient) { setMessage($('admin-auth-message'), 'Supabase is not configured yet. Follow the setup guide and add your project URL and public anon/publishable key to this file.', 'error'); return; }
-      const button = $('admin-login-button'); button.disabled = true; button.textContent = 'Signing in…';
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email: $('admin-email').value.trim(), password: $('admin-password').value });
-        if (error) throw error;
-        setMessage($('admin-auth-message'), 'Signed in successfully.', 'success'); showAdminControls(data.user); buildCmsEditor(); await loadPhotos();
-      } catch (err) { setMessage($('admin-auth-message'), err.message || 'Sign in failed.', 'error'); }
-      finally { button.disabled = false; button.textContent = 'Sign in'; }
-    }
+   
+function closePhotoModal() {
+  $('photo-modal').classList.add('hidden');
+
+  const video = $('modal-video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  document.body.style.overflow = '';
+  currentPhotoForDeletion = null;
+}
 
     async function signOutAdmin() {
       if (supabaseClient) await supabaseClient.auth.signOut();
