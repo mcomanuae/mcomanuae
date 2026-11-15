@@ -594,30 +594,49 @@
       <p class="text-sm">Add your first photo using the admin panel!</p>
      </div>
     </div>
-   </div><!-- Photo Modal -->
-   <div id="photo-modal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-4xl max-h-full overflow-auto">
-     <div class="p-6">
-      <div class="flex justify-between items-start mb-4">
-       <div>
-        <h3 id="modal-title" class="text-2xl font-bold text-gray-900"></h3>
-        <p id="modal-category" class="text-blue-600 font-medium"></p>
-       </div><button id="close-modal" class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg></button>
-      </div><img id="modal-image" src="" alt="" class="w-full h-auto rounded-lg mb-4">
+
+<!-- Photo Modal -->
+<div id="photo-modal" class="fixed inset-0 bg-black bg-opacity-90 z-[100] hidden flex items-center justify-center p-2 sm:p-4">
+  <div class="bg-white rounded-xl w-full h-full max-w-6xl max-h-full overflow-y-auto">
+    <div class="p-4 sm:p-6">
+      <div class="flex justify-between items-start mb-4 gap-3">
+        <div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-gray-900"></h3>
+          <p id="modal-category" class="text-blue-600 font-medium"></p>
+        </div>
+        <button id="close-modal" type="button" aria-label="Close viewer"
+          class="text-gray-500 hover:text-gray-900 text-3xl leading-none px-2">×</button>
+      </div>
+
+      <div class="w-full flex items-center justify-center bg-gray-950 rounded-lg overflow-hidden mb-4"
+           style="min-height:250px; max-height:72vh;">
+        <img id="modal-image" src="" alt=""
+          class="hidden max-w-full rounded-lg"
+          style="max-height:72vh; width:auto; height:auto; object-fit:contain;">
+
+        <video id="modal-video" controls playsinline
+          class="hidden max-w-full"
+          style="max-height:72vh; width:auto; height:auto; object-fit:contain;">
+        </video>
+      </div>
+
       <div class="space-y-2">
-       <p id="modal-description" class="text-gray-700"></p>
-       <p id="modal-location" class="text-gray-500 text-sm"></p>
-       <p id="modal-date" class="text-gray-400 text-xs"></p>
+        <p id="modal-description" class="text-gray-700"></p>
+        <p id="modal-location" class="text-gray-500 text-sm"></p>
+        <p id="modal-date" class="text-gray-400 text-xs"></p>
       </div>
-      <div id="admin-delete-section" class="mt-4 flex justify-end" style="display: none;">
-       <button id="delete-photo-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200"> Delete Photo (Admin Only) </button>
+
+      <div id="admin-delete-section" class="mt-5 flex justify-end" style="display:none;">
+        <button id="delete-photo-btn" type="button"
+          class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg font-semibold">
+          Delete Photo
+        </button>
       </div>
-     </div>
     </div>
-   </div>
+  </div>
+</div>
+</section>
+
   </section><!-- About Section -->
   <section id="about" class="py-20">
    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
