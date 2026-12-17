@@ -1018,8 +1018,8 @@ function closePhotoModal() {
       if (!supabaseConfigured) {
         console.warn('Supabase is not configured. See SUPABASE_SETUP.md. Cloud booking and gallery features remain disabled until setup.');
       }
-      await loadCmsText();
-      await loadPhotos();
+      // Never block the page UI on Supabase. A slow or unavailable network
+      // must not prevent animations, navigation, or the booking form from loading.
       $('contact-form').addEventListener('submit', submitBooking);
       $('close-modal')?.addEventListener('click', closePhotoModal);
       $('photo-modal')?.addEventListener('click', e => {
@@ -1052,6 +1052,11 @@ function closePhotoModal() {
       const yearLabel = $('current-year'); if (yearLabel) yearLabel.textContent = new Date().getFullYear();
       const siteHeader = document.querySelector('header'); const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12); updateHeader(); window.addEventListener('scroll', updateHeader, { passive: true });
       const ctaButton = $('cta-button'); if (ctaButton) ctaButton.addEventListener('click', () => $('contact')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }));
+
+      // Load editable copy and gallery independently in the background.
+      // These requests must never hold up rendering of the static website.
+      void loadCmsText().catch(err => console.warn('Website text load failed:', err));
+      void loadPhotos().catch(err => console.warn('Gallery load failed:', err));
     });
   </script>
 </body>
