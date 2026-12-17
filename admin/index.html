@@ -28,7 +28,7 @@
 <script>
 (() => {
 const SUPABASE_URL='https://nvrxmomqknbaavcxnusf.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJudnJ4bW9tcWt uYmFhdmN4bnVzZiIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzkzMDU5ODAyLCJleHAiOjIxMDg2MzU4MDJ9.YQn5M69K30dr1B9GfXrsgDN2aFnLgAZRyfQhG_bXifA'.replaceAll(' ','');
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52cnhtb21xa25iYWF2Y3hudXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNTk4MDIsImV4cCI6MjEwODYzNTgwMn0.YQn5M69K30dr1B9GfXrsgDN2aFnLgAZRyfQhG_bXifA';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);let user=null,bookings=[],photos=[],contentRows=[];const bucket='gallery';
 function notice(message,type='info'){const el=$('global-message');el.className='notice '+(type==='error'?'error':type==='success'?'success':'');el.textContent=message;}
