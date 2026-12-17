@@ -1017,13 +1017,6 @@ function closePhotoModal() {
       document.querySelectorAll('[data-location]').forEach(link => link.addEventListener('click', () => { const select = $('country'); if (select) select.value = link.dataset.location; }));
       if (!supabaseConfigured) {
         console.warn('Supabase is not configured. See SUPABASE_SETUP.md. Cloud booking and gallery features remain disabled until setup.');
-      } else {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session?.user) await refreshAdminAccess(session.user);
-        supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
-          // Run after the auth callback returns to avoid blocking Supabase's auth lock.
-          Promise.resolve().then(() => refreshAdminAccess(sessionNow?.user || null));
-        });
       }
       await loadCmsText();
       await loadPhotos();
