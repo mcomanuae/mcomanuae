@@ -971,27 +971,49 @@
 
     function showAdminControls(user) {
       currentAdminUser = user || null;
-      const loggedIn = Boolean(user);
+      const isAdmin = Boolean(user);
       const adminRoute = new URLSearchParams(location.search).get('admin') === 'true';
-      $('admin-login-panel').style.display = loggedIn ? 'none' : (adminRoute ? 'block' : 'none');
-      // The admin wrapper is visible on the admin route only to show the login panel;
-      // all editing controls remain hidden until Supabase confirms an authorised user.
-      $('admin-photo-section').style.display = loggedIn || adminRoute ? 'block' : 'none';
-      $('admin-photo-section').querySelector('h4').style.display = loggedIn ? '' : 'none';
-      $('photo-form').style.display = loggedIn ? 'block' : 'none';
-      $('admin-content-panel').classList.toggle('hidden', !loggedIn);
-      $('photo-form-message').style.display = loggedIn ? '' : 'none';
+      $('admin-login-panel').style.display = isAdmin ? 'none' : (adminRoute ? 'block' : 'none');
+      // Authentication alone is not sufficient: only the site_admins allow-list
+      // grants access to the editing and booking-management interface.
+      $('admin-photo-section').style.display = isAdmin || adminRoute ? 'block' : 'none';
+      $('admin-photo-section').querySelector('h4').style.display = isAdmin ? '' : 'none';
+      $('photo-form').style.display = isAdmin ? 'block' : 'none';
+      $('admin-content-panel').classList.toggle('hidden', !isAdmin);
+      $('photo-form-message').style.display = isAdmin ? '' : 'none';
       const statsPanel = $('admin-photo-section').querySelector(':scope > .mt-6');
-      if (statsPanel) statsPanel.style.display = loggedIn ? 'block' : 'none';
-      $('admin-bookings-panel').classList.toggle('hidden', !loggedIn);
-      $('admin-session-bar').classList.toggle('hidden', !loggedIn);
-      $('admin-delete-section').style.display = loggedIn ? 'flex' : 'none';
-      $('admin-message-info').style.display = loggedIn ? 'block' : 'none';
-      if (loggedIn) {
-        $('admin-session-email').textContent = user.email || 'Authorised admin';
-        loadBookings();
-      }
+      if (statsPanel) statsPanel.style.display = isAdmin ? 'block' : 'none';
+      $('admin-bookings-panel').classList.toggle('hidden', !isAdmin);
+      $('admin-session-bar').classList.toggle('hidden', !isAdmin);
+      $('admin-delete-section').style.display = isAdmin ? 'flex' : 'none';
+      $('admin-message-info').style.display = isAdmin ? 'block' : 'none';
+      if (isAdmin) $('admin-session-email').textContent = user.email || 'Authorised admin';
       renderGallery();
+    }
+
+    async function refreshAdminAccess(user) {
+      if (!user || !supabaseClient) {
+        showAdminControls(null);
+        return false;
+      }
+      try {
+        const { data, error } = await supabaseClient.rpc('is_site_admin');
+        if (error) throw error;
+        if (data !== true) {
+          showAdminControls(null);
+          await supabaseClient.auth.signOut();
+          setMessage($('admin-auth-message'), 'This account is not authorised to manage the Majan Cooling website.', 'error');
+          return false;
+        }
+        showAdminControls(user);
+        await Promise.all([loadPhotos(), loadBookings()]);
+        return true;
+      } catch (err) {
+        console.error('Administrator permission check failed:', err);
+        showAdminControls(null);
+        setMessage($('admin-auth-message'), 'Administrator access could not be verified. Please try again or contact the site owner.', 'error');
+        return false;
+      }
     }
 
     function collectCmsTargets() {
@@ -1197,11 +1219,10 @@ function closePhotoModal() {
 
         if (error) throw error;
 
-        showAdminControls(data.user);
+        const authorised = await refreshAdminAccess(data.user);
+        if (!authorised) throw new Error('This account does not have administrator access.');
         setMessage($('admin-auth-message'), 'Signed in successfully.', 'success');
         $('admin-login-form').reset();
-        await loadPhotos();
-        await loadBookings();
       } catch (err) {
         console.error('Admin sign-in failed:', err);
         setMessage($('admin-auth-message'), 'Sign-in failed: ' + (err.message || 'Check the email and password.'), 'error');
@@ -1349,8 +1370,11 @@ function closePhotoModal() {
         $('storage-location').textContent = 'Not configured';
       } else {
         const { data: { session } } = await supabaseClient.auth.getSession();
-        showAdminControls(session?.user || null);
-        supabaseClient.auth.onAuthStateChange((_event, sessionNow) => { showAdminControls(sessionNow?.user || null); if (sessionNow?.user) { loadPhotos(); loadBookings(); } });
+        if (session?.user) await refreshAdminAccess(session.user);
+        supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
+          // Run after the auth callback returns to avoid blocking Supabase's auth lock.
+          Promise.resolve().then(() => refreshAdminAccess(sessionNow?.user || null));
+        });
       }
       await loadCmsText();
       buildCmsEditor();
