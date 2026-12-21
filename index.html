@@ -2,7 +2,10 @@
 <html lang="en">
  <head>
 
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
   
   <meta name="google-site-verification" content="E-Ve0QIBI4jJiPAbbR4p7lpGI1qFH5n_39fDKZQkbC8" />
@@ -346,6 +349,35 @@
 .hamburger-active .hamburger-line:nth-child(2){opacity:0;transform:scaleX(.3)}
 .hamburger-active .hamburger-line:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){.mobile-menu-slide,.mobile-nav-item,.hamburger-line{transition:none!important}}
+
+  /* Elegant centered brand treatment for the hero */
+  #home h2#hero-title {
+    width:100%;
+    max-width:none;
+    margin:0 auto 1.15rem;
+    text-align:center;
+    font-family:"Cormorant Garamond", Georgia, serif !important;
+    font-size:clamp(3.8rem,9vw,7.4rem);
+    font-weight:600 !important;
+    line-height:.98;
+    letter-spacing:.075em;
+    text-transform:uppercase;
+    text-shadow:0 5px 28px rgba(0,0,0,.28);
+  }
+  #home .hero-quote {
+    max-width:34rem;
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:clamp(1.35rem,2.5vw,1.8rem);
+    font-style:italic;
+    font-weight:500;
+    letter-spacing:.025em;
+    line-height:1.35;
+    color:rgba(255,255,255,.94);
+  }
+  @media(max-width:640px){
+    #home h2#hero-title{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:.035em}
+    #home .hero-quote{font-size:1.35rem}
+  }
 </style>
 </head>
  <body class="min-h-full">
@@ -385,8 +417,8 @@
    <div class="absolute inset-0 bg-slate-950/48" aria-hidden="true"></div>
    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
     <div class="premium-kicker fade-in-up">Established 1996 · Oman & UAE</div>
-    <h2 id="hero-title" class="text-5xl font-bold mb-6 fade-in-up stagger-1">Expert Air Conditioning Services</h2>
-    <p id="hero-subtitle" class="text-xl mb-8 max-w-3xl mx-auto fade-in-up stagger-2">Professional installation, maintenance, and repair services for residential and commercial air conditioning systems. Keep your space comfortable year-round.</p>
+    <h2 id="hero-title" class="text-5xl font-bold mb-5 fade-in-up stagger-1">MAJAN COOLING</h2>
+    <p id="hero-subtitle" class="hero-quote mb-8 mx-auto fade-in-up stagger-2">Comfort, thoughtfully delivered.</p>
     <button id="cta-button" class="contact-button bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 shadow-lg fade-in-up stagger-3">Book Now</button>
     <div class="premium-proof fade-in-up stagger-4"><span>30+ years of experience</span><span>200+ customers served</span><span>Residential & commercial AC</span></div>
    </div>
@@ -904,7 +936,7 @@
       const { data, error } = await supabaseClient.from('site_content').select('content_key,content_value');
       if (error) { console.warn('Website text not loaded:', error.message); return; }
       const content = new Map((data || []).map(row => [row.content_key, row.content_value]));
-      cmsTargets.forEach(el => { if (content.has(el.dataset.cmsKey)) el.textContent = content.get(el.dataset.cmsKey); });
+      cmsTargets.forEach(el => { if (el.id !== 'hero-title' && el.id !== 'hero-subtitle' && content.has(el.dataset.cmsKey)) el.textContent = content.get(el.dataset.cmsKey); });
     }
 
     async function loadPhotos() {
