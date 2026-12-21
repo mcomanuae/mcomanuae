@@ -407,7 +407,67 @@
   }
 
   </style>
-  <style>@view-transition { navigation: auto; }</style>
+  <style>\n
+  /* Majan Cooling — industrial, confident visual direction */
+  :root { --mc-ink:#172635; --mc-navy:#0b1d2c; --mc-blue:#176b9b; --mc-steel:#496274; --mc-line:#d7dfe5; --mc-paper:#f4f6f7; }
+  body { color:var(--mc-ink); background:#fff; font-family:Inter,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
+  header { background:#fff !important; border-bottom:1px solid #dfe5e9; box-shadow:0 3px 18px rgba(10,28,43,.06) !important; }
+  #company-name { color:var(--mc-navy) !important; letter-spacing:-.035em; }
+  #tagline { color:#657786 !important; }
+  .nav-link { color:#314758 !important; font-weight:600; }
+  .nav-link::after { background:var(--mc-blue) !important; }
+  header a.bg-blue-600 { background:var(--mc-navy) !important; border-radius:4px !important; box-shadow:none !important; }
+  .mc-hero { min-height:690px; display:flex; align-items:center; isolation:isolate; background:#091724; color:white; }
+  .mc-hero-media,.mc-hero-shade { position:absolute; inset:0; z-index:-2; overflow:hidden; }
+  .mc-hero-video { position:absolute; top:50%; left:50%; width:100vw; height:56.25vw; min-width:177.78vh; min-height:100%; transform:translate(-50%,-50%); border:0; pointer-events:none; object-fit:cover; }
+  video.mc-hero-video { width:100%; height:100%; min-width:0; min-height:0; object-fit:cover; }
+  .mc-hero-shade { z-index:-1; background:linear-gradient(90deg,rgba(4,14,23,.91) 0%,rgba(5,19,31,.78) 43%,rgba(5,19,31,.30) 100%),linear-gradient(0deg,rgba(4,14,23,.32),transparent 55%); }
+  .mc-hero-content { width:min(100% - 48px,1320px); padding-top:104px; padding-bottom:104px; text-align:left; }
+  .mc-hero .premium-kicker { border:1px solid rgba(255,255,255,.32); background:rgba(9,25,39,.38); border-radius:3px; color:#d9e7ef; letter-spacing:.16em; font-size:.7rem; }
+  .mc-hero .premium-kicker::before { background:#70b6d8; box-shadow:none; }
+  .mc-hero h2 { max-width:790px; margin:26px 0 20px; color:#fff !important; font-size:clamp(3rem,6.1vw,5.6rem); font-weight:700; line-height:1.02; letter-spacing:-.055em; text-shadow:none; text-wrap:balance; }
+  .mc-hero p { max-width:650px; margin:0 0 30px; color:rgba(255,255,255,.86) !important; font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.8; }
+  .mc-hero #cta-button { background:#fff !important; color:#10283a !important; border:1px solid #fff; border-radius:3px !important; padding:16px 30px; font-size:.95rem; font-weight:700; letter-spacing:.03em; box-shadow:none !important; }
+  .mc-hero #cta-button:hover { background:#dceaf2 !important; transform:translateY(-2px); }
+  .mc-hero .premium-proof { justify-content:flex-start; gap:22px; margin:36px 0 0; }
+  .mc-hero .premium-proof span { padding:0 0 0 14px; border:0; border-left:2px solid #75b7d6; border-radius:0; background:transparent; color:#f0f5f8; font-size:.83rem; backdrop-filter:none; }
+  section[id]:not(#home) { padding-top:clamp(72px,7vw,108px) !important; padding-bottom:clamp(72px,7vw,108px) !important; }
+  section[id]:not(#home) > .max-w-7xl { width:min(100% - 48px,1280px); }
+  section[id]:not(#home) h3 { color:var(--mc-navy) !important; font-weight:700; letter-spacing:-.045em; }
+  section[id]:not(#home) .text-xl.text-gray-600 { color:#647481 !important; }
+  #services,#areas,#contact { background:#f3f5f6 !important; }
+  #gallery,#about,#amc,#reviews { background:#fff !important; }
+  .service-card,#about .bg-white,#contact .bg-white,#areas .bg-white,.review-card,.premium-panel {
+    border:1px solid #dce2e6 !important; border-radius:5px !important; box-shadow:0 5px 20px rgba(13,33,48,.045) !important; background:#fff !important;
+  }
+  .service-card { padding:30px !important; }
+  .service-card::before { height:2px; background:#236d95; }
+  .service-card:hover,#gallery-grid .photo-card:hover,#about .bg-white:hover,#contact .bg-white:hover,.faq-item:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(13,33,48,.09) !important; border-color:#c5d1d9 !important; }
+  .service-card .w-16.h-16 { width:52px !important; height:52px !important; border-radius:4px !important; background:#edf2f5 !important; color:#1d668f !important; box-shadow:none !important; }
+  .service-card .w-16.h-16 svg { color:#1d668f !important; }
+  .service-card:hover .w-16,.service-card:hover .h-16 { transform:none; box-shadow:none; }
+  .service-card h4,#about h4,#contact h4,#areas h4 { color:#142c3e !important; letter-spacing:-.025em; }
+  .section-eyebrow { color:#276f94 !important; letter-spacing:.17em; }
+  .premium-panel { background:#f4f7f8 !important; }
+  .premium-link { border-radius:3px !important; }
+  .filter-btn { border-radius:3px !important; }
+  .filter-btn.active { background:#102b40 !important; }
+  #gallery-grid .photo-card { border-radius:4px !important; }
+  #contact form input,#contact form select,#contact form textarea { border:1px solid #cbd5dc !important; border-radius:3px !important; background:#fff; box-shadow:none !important; }
+  #contact form button[type=submit] { border-radius:3px !important; background:#12334b !important; }
+  footer { background:#0b1d2c !important; }
+  .floating-contact a { border-radius:3px !important; }
+  @media(max-width:767px) {
+    .mc-hero { min-height:660px; }
+    .mc-hero-content { width:calc(100% - 40px); padding-top:82px; padding-bottom:76px; }
+    .mc-hero h2 { font-size:clamp(2.7rem,12vw,4rem); }
+    .mc-hero .premium-proof { flex-direction:column; gap:10px; margin-top:28px; }
+    .mc-hero .premium-proof span { font-size:.78rem; }
+    section[id]:not(#home) > .max-w-7xl { width:calc(100% - 36px); }
+    section[id]:not(#home) h3 { font-size:clamp(1.9rem,8vw,2.5rem) !important; }
+  }
+  @media(prefers-reduced-motion:reduce) { .mc-hero-video { display:none; } }
+\n  </style>\n  <style>@view-transition { navigation: auto; }</style>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript" defer></script>
   <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
  </head>
@@ -443,29 +503,22 @@
     </div>
    </nav>
   </header><!-- Hero Section -->
-  <section id="home" class="gradient-bg text-white py-20 relative overflow-hidden">
-   <!-- Background Graphics -->
-   <div class="absolute inset-0 opacity-10">
-    <svg class="absolute top-10 left-10 w-32 h-32" viewbox="0 0 100 100" fill="currentColor">
-     <circle cx="20" cy="20" r="2" /> <circle cx="40" cy="20" r="2" /> <circle cx="60" cy="20" r="2" /> <circle cx="80" cy="20" r="2" /> <circle cx="20" cy="40" r="2" /> <circle cx="40" cy="40" r="2" /> <circle cx="60" cy="40" r="2" /> <circle cx="80" cy="40" r="2" /> <circle cx="20" cy="60" r="2" /> <circle cx="40" cy="60" r="2" /> <circle cx="60" cy="60" r="2" /> <circle cx="80" cy="60" r="2" /> <circle cx="20" cy="80" r="2" /> <circle cx="40" cy="80" r="2" /> <circle cx="60" cy="80" r="2" /> <circle cx="80" cy="80" r="2" />
-    </svg>
-    <svg class="absolute top-20 right-20 w-24 h-24" viewbox="0 0 100 100" fill="currentColor">
-     <path d="M50 10 L90 90 L10 90 Z" />
-    </svg>
-    <svg class="absolute bottom-10 left-1/4 w-20 h-20" viewbox="0 0 100 100" fill="currentColor">
-     <rect x="10" y="10" width="80" height="80" rx="10" />
-    </svg>
+  <section id="home" class="mc-hero relative overflow-hidden">
+   <div class="mc-hero-media" aria-hidden="true">
+    <!-- DEMO BACKGROUND: HVAC technician service footage. To use your own footage,
+         upload an MP4 to /assets/hero-video.mp4 and replace this iframe with:
+         <video class="mc-hero-video" autoplay muted loop playsinline poster="/assets/hero-poster.jpg">
+           <source src="/assets/hero-video.mp4" type="video/mp4">
+         </video>
+         Keep the video muted for reliable autoplay on mobile browsers. -->
+    <iframe class="mc-hero-video" src="https://www.youtube-nocookie.com/embed/fFW4zpAJh08?autoplay=1&mute=1&controls=0&loop=1&playlist=fFW4zpAJh08&playsinline=1&rel=0&modestbranding=1" title="Air conditioning technician service demonstration" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>
    </div>
-   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+   <div class="mc-hero-shade" aria-hidden="true"></div>
+   <div class="mc-hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="premium-kicker fade-in-up">Established 1996 · Oman & UAE</div>
-    <!-- Main AC Unit Graphic -->
-    <div class="mb-8 bounce-in">
-     <svg class="w-32 h-32 mx-auto mb-6" viewbox="0 0 200 200" fill="none">
-      <!-- AC Unit Body --> <rect x="20" y="60" width="160" height="100" rx="15" fill="white" opacity="0.9" /> <rect x="30" y="70" width="140" height="80" rx="10" fill="#e5e7eb" /> <!-- Vents --> <line x1="40" y1="85" x2="160" y2="85" stroke="#9ca3af" stroke-width="2" /> <line x1="40" y1="95" x2="160" y2="95" stroke="#9ca3af" stroke-width="2" /> <line x1="40" y1="105" x2="160" y2="105" stroke="#9ca3af" stroke-width="2" /> <line x1="40" y1="115" x2="160" y2="115" stroke="#9ca3af" stroke-width="2" /> <line x1="40" y1="125" x2="160" y2="125" stroke="#9ca3af" stroke-width="2" /> <line x1="40" y1="135" x2="160" y2="135" stroke="#9ca3af" stroke-width="2" /> <!-- Cool Air Waves --> <path d="M50 40 Q60 30 70 40 Q80 50 90 40 Q100 30 110 40" stroke="white" stroke-width="3" fill="none" opacity="0.7" /> <path d="M60 25 Q70 15 80 25 Q90 35 100 25" stroke="white" stroke-width="2" fill="none" opacity="0.5" /> <path d="M70 10 Q80 5 90 10" stroke="white" stroke-width="2" fill="none" opacity="0.3" /> <!-- Brand Logo Area --> <circle cx="100" cy="110" r="15" fill="white" /> <path d="M95 105 L105 105 L100 115 Z" fill="#3b82f6" />
-     </svg>
-    </div>
-    <h2 id="hero-title" class="text-5xl font-bold mb-6 fade-in-up stagger-1">Expert Air Conditioning Services</h2>
-    <p id="hero-subtitle" class="text-xl mb-8 max-w-3xl mx-auto fade-in-up stagger-2">Professional installation, maintenance, and repair services for residential and commercial air conditioning systems. Keep your space comfortable year-round.</p><button id="cta-button" class="contact-button bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 shadow-lg fade-in-up stagger-3">Book Now</button>
+    <h2 id="hero-title" class="fade-in-up stagger-1">Expert Air Conditioning Services</h2>
+    <p id="hero-subtitle" class="fade-in-up stagger-2">Professional installation, maintenance, and repair services for residential and commercial air conditioning systems. Keep your space comfortable year-round.</p>
+    <button id="cta-button" class="contact-button fade-in-up stagger-3">Book Now</button>
     <div class="premium-proof fade-in-up stagger-4"><span>30+ years of experience</span><span>200+ customers served</span><span>Residential & commercial AC</span></div>
    </div>
   </section><!-- Services Section -->
