@@ -484,6 +484,7 @@
   #home.mc-hero > .max-w-7xl, #home.mc-hero > .absolute { background:transparent !important; }
   #home.mc-hero .mc-hero-media { z-index:-2; }
   #home.mc-hero .mc-hero-video { display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:cover; }
+  #home.mc-hero .mc-hero-video[hidden] { display:none !important; }
   #home.mc-hero .mc-hero-shade { z-index:-1; }
   #home.mc-hero .mc-hero-content { text-align:left; }
   #home.mc-hero .premium-kicker { border-radius:2px; }
@@ -524,9 +525,8 @@
   </header><!-- Hero Section -->
   <section id="home" class="mc-hero relative overflow-hidden">
    <div class="mc-hero-media" aria-hidden="true">
-    <video class="mc-hero-video" id="hero-background-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg" aria-label="Air conditioning service demonstration">
-      <source id="hero-background-source" src="https://videos.pexels.com/video-files/6195295/6195295-hd_1920_1080_25fps.mp4" type="video/mp4">
-     </video>
+    <iframe class="mc-hero-video" id="hero-demo-iframe" src="https://www.youtube-nocookie.com/embed/fFW4zpAJh08?autoplay=1&mute=1&controls=0&loop=1&playlist=fFW4zpAJh08&playsinline=1&rel=0&modestbranding=1" title="Air conditioning technician service demonstration" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>
+     <video class="mc-hero-video" id="hero-background-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg" hidden aria-label="Custom air conditioning service background video"><source id="hero-background-source" type="video/mp4"></video>
    </div>
    <div class="mc-hero-shade" aria-hidden="true"></div>
    <div class="mc-hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -1040,16 +1040,18 @@
     function applyHeroVideoSettings(content) {
       const video = $('hero-background-video');
       const source = $('hero-background-source');
-      if (!video || !source) return;
+      const demo = $('hero-demo-iframe');
+      if (!video || !source || !demo) return;
       const mode = content.get('hero_video_mode') || 'demo';
       const customUrl = (content.get('hero_video_url') || '').trim();
-      const demoUrl = 'https://videos.pexels.com/video-files/6195295/6195295-hd_1920_1080_25fps.mp4';
-      const selectedUrl = mode === 'custom' && customUrl ? customUrl : demoUrl;
-      if (source.getAttribute('src') !== selectedUrl) {
-        source.setAttribute('src', selectedUrl);
+      const useCustom = mode === 'custom' && customUrl;
+      demo.hidden = Boolean(useCustom);
+      video.hidden = !useCustom;
+      if (useCustom && source.getAttribute('src') !== customUrl) {
+        source.setAttribute('src', customUrl);
         video.load();
       }
-      video.play().catch(() => { /* Browser may require a user gesture; poster remains visible. */ });
+      if (useCustom) video.play().catch(() => { /* Mobile browsers may require a user gesture. */ });
     }
 
     async function loadCmsText() {
