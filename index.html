@@ -330,7 +330,23 @@
   #home h2 { max-width:900px; margin-left:auto; margin-right:auto; font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.08; font-weight:700 !important; letter-spacing:-.045em; }
   #home p { color:rgba(255,255,255,.9); line-height:1.7; }
   @media(max-width:640px){#home{min-height:560px;padding-top:4rem;padding-bottom:4rem}#home h2{font-size:clamp(2.25rem,10vw,3.3rem)}}
-  </style>
+  
+/* Compact animated navigation on desktop and mobile. */
+.mobile-menu-slide{display:block;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-10px);border-top-color:transparent;transition:max-height .42s cubic-bezier(.22,.75,.25,1),opacity .25s ease,transform .35s ease,visibility .35s,border-color .25s ease}
+.mobile-menu-slide.show{max-height:620px;opacity:1;visibility:visible;transform:translateY(0);border-top-color:#e5e7eb}
+.mobile-nav-item{opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .3s ease}
+.mobile-nav-item.show{opacity:1;transform:translateY(0)}
+#mobile-menu>div{border-radius:0 0 16px 16px}
+#mobile-menu a{display:flex;align-items:center;min-height:44px}
+#mobile-menu a:hover{padding-left:1.1rem}
+#mobile-menu-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #dbe3ea;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+#mobile-menu-button:hover{background:#f8fafc;border-color:#94a3b8}
+.hamburger-line{transform-origin:center;transition:transform .28s ease,opacity .2s ease}
+.hamburger-active .hamburger-line:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger-active .hamburger-line:nth-child(2){opacity:0;transform:scaleX(.3)}
+.hamburger-active .hamburger-line:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.mobile-menu-slide,.mobile-nav-item,.hamburger-line{transition:none!important}}
+</style>
 </head>
  <body class="min-h-full">
   <!-- Header -->
@@ -347,14 +363,14 @@
      <div class="hidden md:flex items-center space-x-8">
       <a href="#home" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Home</a> <a href="#services" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Services</a> <a href="#gallery" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Gallery</a> <a href="#about" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">About</a> <a href="#amc" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">AMC</a> <a href="#areas" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Areas</a> <a href="#reviews" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Reviews</a> <a href="#contact" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Contact</a> <a href="tel:+96892820633" class="nav-item-stagger bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 shadow-sm hover:shadow-md hover:scale-105">Call Now</a>
      </div><!-- Mobile menu button -->
-     <div class="md:hidden nav-item-stagger">
+     <div class="nav-item-stagger">
       <button id="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-all duration-300 p-2">
        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
         <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16" /> <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16" /> <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 18h16" />
        </svg></button>
      </div>
     </div><!-- Mobile Navigation Menu -->
-    <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200 mobile-menu-slide">
+    <div id="mobile-menu" class="border-t border-gray-200 mobile-menu-slide" aria-hidden="true">
      <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
       <a href="#home" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Home</a> <a href="#services" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Services</a> <a href="#gallery" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Gallery</a> <a href="#about" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">About</a> <a href="#amc" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">AMC Contracts</a> <a href="#areas" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Service Areas</a> <a href="#reviews" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Customer Feedback</a> <a href="#contact" class="mobile-nav-link mobile-nav-item block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 font-medium transition-all duration-200 rounded-md">Contact</a>
       <div class="px-3 py-2 mobile-nav-item">
@@ -366,7 +382,7 @@
   </header><!-- Hero Section -->
   <section id="home" class="relative overflow-hidden text-white py-20">
    <img id="hero-background-image" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2200&q=85" alt="" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
-   <div class="absolute inset-0 bg-slate-950/65" aria-hidden="true"></div>
+   <div class="absolute inset-0 bg-slate-950/48" aria-hidden="true"></div>
    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
     <div class="premium-kicker fade-in-up">Established 1996 · Oman & UAE</div>
     <h2 id="hero-title" class="text-5xl font-bold mb-6 fade-in-up stagger-1">Expert Air Conditioning Services</h2>
@@ -1010,7 +1026,7 @@ function closePhotoModal() {
       const mobileMenuButton = $('mobile-menu-button'); const mobileMenu = $('mobile-menu');
       if (mobileMenuButton && mobileMenu) mobileMenuButton.addEventListener('click', () => {
         const open = mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden', !open); mobileMenu.classList.toggle('show', open); mobileMenuButton.classList.toggle('hamburger-active', open);
+        mobileMenu.classList.toggle('show', open); mobileMenuButton.classList.toggle('hamburger-active', open); mobileMenu.setAttribute('aria-hidden', String(!open));
         mobileMenuButton.setAttribute('aria-expanded', String(open));
         mobileMenuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         mobileMenu.querySelectorAll('.mobile-nav-item').forEach((item, i) => { item.classList.toggle('show', open); if (open) item.style.transitionDelay = `${i * 70}ms`; else item.style.transitionDelay = ''; });
@@ -1018,7 +1034,7 @@ function closePhotoModal() {
       document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
         const target = document.querySelector(link.getAttribute('href')); if (!target) return;
         e.preventDefault(); target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')) { mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('show'); mobileMenuButton?.classList.remove('hamburger-active'); mobileMenuButton?.setAttribute('aria-expanded', 'false'); mobileMenuButton?.setAttribute('aria-label', 'Open navigation menu'); }
+        if (mobileMenu?.classList.contains('show')) { mobileMenu.classList.remove('show'); mobileMenu.setAttribute('aria-hidden', 'true'); mobileMenuButton?.classList.remove('hamburger-active'); mobileMenuButton?.setAttribute('aria-expanded', 'false'); mobileMenuButton?.setAttribute('aria-label', 'Open navigation menu'); mobileMenu.querySelectorAll('.mobile-nav-item').forEach(item => { item.classList.remove('show'); item.style.transitionDelay = ''; }); }
       }));
       document.querySelectorAll('.filter-btn').forEach(button => button.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(btn => { btn.classList.remove('active','bg-blue-600','text-white'); btn.classList.add('bg-gray-200','text-gray-700'); });
