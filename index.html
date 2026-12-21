@@ -310,187 +310,17 @@
     @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important} .fade-in-up,.fade-in-left,.fade-in-right,.scale-in,.bounce-in{opacity:1;transform:none} }
 
   </style>
-  <style>
-
-  /* ===== Majan Cooling: spacious, welcoming premium redesign ===== */
-  :root {
-    --mc-ink: #102b4e;
-    --mc-navy: #09264b;
-    --mc-blue: #1479cf;
-    --mc-sky: #eaf5ff;
-    --mc-line: #dce7f1;
-    --mc-muted: #53677d;
-    --mc-radius: 22px;
-  }
-  html { scroll-padding-top: 100px; }
-  body { color: var(--mc-ink); background: #fff; font-family: Inter, "Segoe UI", Arial, sans-serif; letter-spacing: -.012em; }
-  header { background: rgba(255,255,255,.96) !important; box-shadow: 0 5px 28px rgba(13,43,78,.07) !important; border-bottom: 1px solid rgba(220,231,241,.8); backdrop-filter: blur(16px); }
-  header nav > div:first-child { min-height: 82px; }
-  header .logo-bounce { animation: none; width: 48px; height: 48px; }
-  #company-name { color: var(--mc-navy) !important; font-size: 1.45rem; letter-spacing: -.04em; }
-  #tagline { color: #657b91 !important; font-size: .78rem; }
-  .nav-link { font-size: .93rem; color: #29445f !important; }
-  .nav-link::after { height: 2px; background: var(--mc-blue); }
-  header a.bg-blue-600 { border-radius: 999px !important; padding: .8rem 1.25rem !important; box-shadow: none !important; }
-  #home {
-    min-height: 570px; padding: 76px 0 72px; color: var(--mc-ink) !important;
-    background: linear-gradient(112deg,#f4f9ff 0%,#e7f3ff 54%,#d8ebfb 100%) !important;
-    overflow: hidden;
-  }
-  #home::after { background: radial-gradient(circle at 83% 46%,rgba(255,255,255,.85),transparent 34%) !important; }
-  #home > .absolute { opacity: 0 !important; }
-  #home > .max-w-7xl {
-    width: min(100% - 48px, 1320px); display: grid; grid-template-columns: minmax(0,1.08fr) minmax(280px,.92fr);
-    grid-template-areas: "kicker visual" "heading visual" "copy visual" "cta visual" "proof visual";
-    align-items: center; column-gap: clamp(28px,5vw,80px); text-align: left !important;
-  }
-  #home .premium-kicker { grid-area:kicker; justify-self:start; color:#27638e; background:rgba(255,255,255,.72); border:1px solid #d4e6f6; backdrop-filter:blur(10px); }
-  #home .premium-kicker::before { background:#1684d8; box-shadow:none; }
-  #home .bounce-in { grid-area:visual; grid-row:1 / span 5; align-self:center; margin:0 !important; opacity:1; transform:none; }
-  #home .bounce-in svg { width:min(100%,440px); height:auto; max-height:340px; margin:0 auto; filter: drop-shadow(0 24px 24px rgba(23,74,120,.12)); }
-  #home h2 { grid-area:heading; margin:20px 0 14px; max-width:720px; color:var(--mc-navy) !important; font-size:clamp(2.7rem,5.2vw,4.7rem); line-height:1.04; letter-spacing:-.055em; text-shadow:none; }
-  #home p { grid-area:copy; margin:0 0 28px; max-width:650px; color:#4d6580 !important; font-size:clamp(1.02rem,1.45vw,1.22rem); line-height:1.75; }
-  #home #cta-button { grid-area:cta; justify-self:start; background:var(--mc-blue) !important; color:#fff !important; border-radius:999px; padding:15px 28px; box-shadow:0 10px 25px rgba(20,121,207,.18); }
-  #home .premium-proof { grid-area:proof; justify-content:flex-start; gap:9px; margin:26px 0 0; }
-  #home .premium-proof span { color:#31516e; background:rgba(255,255,255,.75); border:1px solid #d9e8f5; border-radius:999px; font-size:.78rem; padding:.55rem .8rem; }
-  section[id]:not(#home) { padding-top:clamp(68px,7vw,104px) !important; padding-bottom:clamp(68px,7vw,104px) !important; }
-  section[id]:not(#home) > .max-w-7xl { width:min(100% - 48px,1320px); }
-  section[id]:not(#home) h3 { color:var(--mc-navy) !important; letter-spacing:-.045em; line-height:1.12; }
-  section[id]:not(#home) .text-xl.text-gray-600 { color:#63778b !important; font-size:1.08rem; line-height:1.75; }
-  #services, #areas, #contact { background:#f5f9fd !important; }
-  #gallery, #about, #amc, #reviews { background:#fff !important; }
-  .service-card, #about .bg-white, #contact .bg-white, #areas .bg-white, .review-card, .premium-panel {
-    border:1px solid var(--mc-line) !important; border-radius:var(--mc-radius) !important;
-    box-shadow:0 12px 34px rgba(15,49,82,.055) !important; background:#fff !important;
-  }
-  .service-card { padding:clamp(22px,2.5vw,34px) !important; }
-  .service-card:hover, #gallery-grid .photo-card:hover, #about .bg-white:hover, #contact .bg-white:hover, .faq-item:hover {
-    transform:translateY(-4px); box-shadow:0 20px 45px rgba(15,49,82,.10) !important;
-  }
-  .service-card h4, #about h4, #contact h4, #areas h4 { color:var(--mc-navy) !important; letter-spacing:-.025em; }
-  .service-card .w-16.h-16 { border-radius:16px !important; background:#edf6ff !important; color:var(--mc-blue) !important; box-shadow:none !important; }
-  .service-card .w-16.h-16 svg { color:var(--mc-blue) !important; }
-  .section-eyebrow { color:#1979bd !important; letter-spacing:.18em; }
-  #gallery-grid .photo-card { border:1px solid var(--mc-line); border-radius:18px; box-shadow:0 10px 28px rgba(15,49,82,.07); }
-  .filter-btn { border-radius:999px !important; padding:.65rem 1.15rem !important; }
-  .filter-btn.active { background:var(--mc-navy) !important; }
-  #contact form input, #contact form select, #contact form textarea {
-    border:1px solid #d6e1eb !important; border-radius:12px !important; background:#fbfdff; color:var(--mc-ink);
-    padding:14px 15px; box-shadow:none !important;
-  }
-  #contact form input:focus, #contact form select:focus, #contact form textarea:focus { outline:2px solid #8fc9f4; border-color:#278bd5 !important; }
-  #contact form button[type=submit] { border-radius:999px !important; background:var(--mc-blue) !important; padding:15px 24px; }
-  .premium-link { border-radius:999px; }
-  .floating-contact a { box-shadow:0 8px 24px rgba(8,38,75,.16); }
-  footer { background:#09264b !important; }
-  footer .text-gray-400 { color:#c1d0df !important; }
-  @media (max-width: 767px) {
-    header nav > div:first-child { min-height:70px; }
-    #home { min-height:unset; padding:58px 0 54px; }
-    #home > .max-w-7xl { width:calc(100% - 40px); display:flex; flex-direction:column; align-items:flex-start; gap:0; }
-    #home .bounce-in { order:2; width:100%; margin:26px 0 10px !important; }
-    #home .bounce-in svg { width:min(76%,300px); max-height:230px; }
-    #home h2 { order:1; font-size:clamp(2.45rem,11vw,3.5rem); margin:18px 0 14px; }
-    #home .premium-kicker { order:0; }
-    #home p { order:3; font-size:1rem; margin:8px 0 22px; }
-    #home #cta-button { order:4; }
-    #home .premium-proof { order:5; margin-top:22px; justify-content:flex-start; }
-    #home .premium-proof span { font-size:.72rem; }
-    section[id]:not(#home) > .max-w-7xl { width:calc(100% - 36px); }
-    section[id]:not(#home) h3 { font-size:clamp(1.9rem,8vw,2.5rem) !important; }
-    .service-card { padding:24px !important; }
-    .floating-contact { right:12px; bottom:12px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    #home .logo-bounce { animation:none; }
-    *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
-  }
-
-  </style>
-  <style>
-
-  /* Majan Cooling — industrial, confident visual direction */
-  :root { --mc-ink:#172635; --mc-navy:#0b1d2c; --mc-blue:#176b9b; --mc-steel:#496274; --mc-line:#d7dfe5; --mc-paper:#f4f6f7; }
-  body { color:var(--mc-ink); background:#fff; font-family:Inter,"Segoe UI",Arial,sans-serif; letter-spacing:0; }
-  header { background:#fff !important; border-bottom:1px solid #dfe5e9; box-shadow:0 3px 18px rgba(10,28,43,.06) !important; }
-  #company-name { color:var(--mc-navy) !important; letter-spacing:-.035em; }
-  #tagline { color:#657786 !important; }
-  .nav-link { color:#314758 !important; font-weight:600; }
-  .nav-link::after { background:var(--mc-blue) !important; }
-  header a.bg-blue-600 { background:var(--mc-navy) !important; border-radius:4px !important; box-shadow:none !important; }
-  .mc-hero { min-height:690px; display:flex; align-items:center; isolation:isolate; background:#091724; color:white; }
-  .mc-hero-media,.mc-hero-shade { position:absolute; inset:0; z-index:-2; overflow:hidden; }
-  .mc-hero-video { position:absolute; top:50%; left:50%; width:100vw; height:56.25vw; min-width:177.78vh; min-height:100%; transform:translate(-50%,-50%); border:0; pointer-events:none; object-fit:cover; }
-  video.mc-hero-video { width:100%; height:100%; min-width:0; min-height:0; object-fit:cover; }
-  .mc-hero-shade { z-index:-1; background:linear-gradient(90deg,rgba(4,14,23,.91) 0%,rgba(5,19,31,.78) 43%,rgba(5,19,31,.30) 100%),linear-gradient(0deg,rgba(4,14,23,.32),transparent 55%); }
-  .mc-hero-content { width:min(100% - 48px,1320px); padding-top:104px; padding-bottom:104px; text-align:left; }
-  .mc-hero .premium-kicker { border:1px solid rgba(255,255,255,.32); background:rgba(9,25,39,.38); border-radius:3px; color:#d9e7ef; letter-spacing:.16em; font-size:.7rem; }
-  .mc-hero .premium-kicker::before { background:#70b6d8; box-shadow:none; }
-  .mc-hero h2 { max-width:790px; margin:26px 0 20px; color:#fff !important; font-size:clamp(3rem,6.1vw,5.6rem); font-weight:700; line-height:1.02; letter-spacing:-.055em; text-shadow:none; text-wrap:balance; }
-  .mc-hero p { max-width:650px; margin:0 0 30px; color:rgba(255,255,255,.86) !important; font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.8; }
-  .mc-hero #cta-button { background:#fff !important; color:#10283a !important; border:1px solid #fff; border-radius:3px !important; padding:16px 30px; font-size:.95rem; font-weight:700; letter-spacing:.03em; box-shadow:none !important; }
-  .mc-hero #cta-button:hover { background:#dceaf2 !important; transform:translateY(-2px); }
-  .mc-hero .premium-proof { justify-content:flex-start; gap:22px; margin:36px 0 0; }
-  .mc-hero .premium-proof span { padding:0 0 0 14px; border:0; border-left:2px solid #75b7d6; border-radius:0; background:transparent; color:#f0f5f8; font-size:.83rem; backdrop-filter:none; }
-  section[id]:not(#home) { padding-top:clamp(72px,7vw,108px) !important; padding-bottom:clamp(72px,7vw,108px) !important; }
-  section[id]:not(#home) > .max-w-7xl { width:min(100% - 48px,1280px); }
-  section[id]:not(#home) h3 { color:var(--mc-navy) !important; font-weight:700; letter-spacing:-.045em; }
-  section[id]:not(#home) .text-xl.text-gray-600 { color:#647481 !important; }
-  #services,#areas,#contact { background:#f3f5f6 !important; }
-  #gallery,#about,#amc,#reviews { background:#fff !important; }
-  .service-card,#about .bg-white,#contact .bg-white,#areas .bg-white,.review-card,.premium-panel {
-    border:1px solid #dce2e6 !important; border-radius:5px !important; box-shadow:0 5px 20px rgba(13,33,48,.045) !important; background:#fff !important;
-  }
-  .service-card { padding:30px !important; }
-  .service-card::before { height:2px; background:#236d95; }
-  .service-card:hover,#gallery-grid .photo-card:hover,#about .bg-white:hover,#contact .bg-white:hover,.faq-item:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(13,33,48,.09) !important; border-color:#c5d1d9 !important; }
-  .service-card .w-16.h-16 { width:52px !important; height:52px !important; border-radius:4px !important; background:#edf2f5 !important; color:#1d668f !important; box-shadow:none !important; }
-  .service-card .w-16.h-16 svg { color:#1d668f !important; }
-  .service-card:hover .w-16,.service-card:hover .h-16 { transform:none; box-shadow:none; }
-  .service-card h4,#about h4,#contact h4,#areas h4 { color:#142c3e !important; letter-spacing:-.025em; }
-  .section-eyebrow { color:#276f94 !important; letter-spacing:.17em; }
-  .premium-panel { background:#f4f7f8 !important; }
-  .premium-link { border-radius:3px !important; }
-  .filter-btn { border-radius:3px !important; }
-  .filter-btn.active { background:#102b40 !important; }
-  #gallery-grid .photo-card { border-radius:4px !important; }
-  #contact form input,#contact form select,#contact form textarea { border:1px solid #cbd5dc !important; border-radius:3px !important; background:#fff; box-shadow:none !important; }
-  #contact form button[type=submit] { border-radius:3px !important; background:#12334b !important; }
-  footer { background:#0b1d2c !important; }
-  .floating-contact a { border-radius:3px !important; }
-  @media(max-width:767px) {
-    .mc-hero { min-height:660px; }
-    .mc-hero-content { width:calc(100% - 40px); padding-top:82px; padding-bottom:76px; }
-    .mc-hero h2 { font-size:clamp(2.7rem,12vw,4rem); }
-    .mc-hero .premium-proof { flex-direction:column; gap:10px; margin-top:28px; }
-    .mc-hero .premium-proof span { font-size:.78rem; }
-    section[id]:not(#home) > .max-w-7xl { width:calc(100% - 36px); }
-    section[id]:not(#home) h3 { font-size:clamp(1.9rem,8vw,2.5rem) !important; }
-  }
-  @media(prefers-reduced-motion:reduce) { .mc-hero-video { display:none; } }
-
-  </style>
   <style>@view-transition { navigation: auto; }</style>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript" defer></script>
   <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
  <style>
-  /* Final homepage refinement: clean wordmark, restrained luxury, visible video layer. */
-  header .logo-bounce { display:none !important; }
-  header nav > div:first-child { gap:0 !important; }
-  #company-name { font-size:1.22rem !important; font-weight:750 !important; letter-spacing:.11em !important; text-transform:uppercase; }
-  #tagline { letter-spacing:.08em; text-transform:uppercase; font-size:.65rem !important; }
-  #home.mc-hero { background:#091724 !important; position:relative; isolation:isolate; }
-  #home.mc-hero::after { display:none !important; }
-  #home.mc-hero > .max-w-7xl, #home.mc-hero > .absolute { background:transparent !important; }
-  #home.mc-hero .mc-hero-media { z-index:-2; }
-  #home.mc-hero .mc-hero-video { display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:cover; }
-  #home.mc-hero .mc-hero-video[hidden] { display:none !important; }
-  #home.mc-hero .mc-hero-shade { z-index:-1; }
-  #home.mc-hero .mc-hero-content { text-align:left; }
-  #home.mc-hero .premium-kicker { border-radius:2px; }
-  #home.mc-hero #cta-button { border-radius:2px !important; }
-  @media (max-width:767px) { #home.mc-hero .mc-hero-video { object-fit:cover; } }
-</style>
+  #home { min-height:540px; display:flex; align-items:center; isolation:isolate; }
+  #home > img { z-index:-2; }
+  #home > .absolute { z-index:-1; }
+  #home h2 { max-width:900px; margin-left:auto; margin-right:auto; font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.08; }
+  #home p { color:rgba(255,255,255,.9); line-height:1.7; }
+  @media(max-width:640px){#home{min-height:560px;padding-top:4rem;padding-bottom:4rem}#home h2{font-size:clamp(2.25rem,10vw,3.3rem)}}
+  </style>
 </head>
  <body class="min-h-full">
   <!-- Header -->
@@ -498,6 +328,7 @@
    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center py-4">
      <div class="flex items-center nav-item-stagger">
+      
       <div>
        <h1 id="company-name" class="text-xl font-bold text-gray-900">Majan Cooling</h1>
        <p id="tagline" class="text-xs text-gray-600">Professional AC Solutions</p>
@@ -523,17 +354,14 @@
     </div>
    </nav>
   </header><!-- Hero Section -->
-  <section id="home" class="mc-hero relative overflow-hidden">
-   <div class="mc-hero-media" aria-hidden="true">
-    <iframe class="mc-hero-video" id="hero-demo-iframe" src="https://www.youtube-nocookie.com/embed/fFW4zpAJh08?autoplay=1&mute=1&controls=0&loop=1&playlist=fFW4zpAJh08&playsinline=1&rel=0&modestbranding=1" title="Air conditioning technician service demonstration" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>
-     <video class="mc-hero-video" id="hero-background-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg" hidden aria-label="Custom air conditioning service background video"><source id="hero-background-source" type="video/mp4"></video>
-   </div>
-   <div class="mc-hero-shade" aria-hidden="true"></div>
-   <div class="mc-hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <section id="home" class="relative overflow-hidden text-white py-20">
+   <img id="hero-background-image" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2200&q=85" alt="" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
+   <div class="absolute inset-0 bg-slate-950/65" aria-hidden="true"></div>
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
     <div class="premium-kicker fade-in-up">Established 1996 · Oman & UAE</div>
-    <h2 id="hero-title" class="fade-in-up stagger-1">Expert Air Conditioning Services</h2>
-    <p id="hero-subtitle" class="fade-in-up stagger-2">Professional installation, maintenance, and repair services for residential and commercial air conditioning systems. Keep your space comfortable year-round.</p>
-    <button id="cta-button" class="contact-button fade-in-up stagger-3">Book Now</button>
+    <h2 id="hero-title" class="text-5xl font-bold mb-6 fade-in-up stagger-1">Expert Air Conditioning Services</h2>
+    <p id="hero-subtitle" class="text-xl mb-8 max-w-3xl mx-auto fade-in-up stagger-2">Professional installation, maintenance, and repair services for residential and commercial air conditioning systems. Keep your space comfortable year-round.</p>
+    <button id="cta-button" class="contact-button bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 shadow-lg fade-in-up stagger-3">Book Now</button>
     <div class="premium-proof fade-in-up stagger-4"><span>30+ years of experience</span><span>200+ customers served</span><span>Residential & commercial AC</span></div>
    </div>
   </section><!-- Services Section -->
@@ -1037,21 +865,14 @@
       cmsTargets.forEach((el, index) => { el.dataset.cmsKey = 'copy_' + String(index + 1).padStart(3, '0'); });
     }
 
-    function applyHeroVideoSettings(content) {
-      const video = $('hero-background-video');
-      const source = $('hero-background-source');
-      const demo = $('hero-demo-iframe');
-      if (!video || !source || !demo) return;
-      const mode = content.get('hero_video_mode') || 'demo';
-      const customUrl = (content.get('hero_video_url') || '').trim();
-      const useCustom = mode === 'custom' && customUrl;
-      demo.hidden = Boolean(useCustom);
-      video.hidden = !useCustom;
-      if (useCustom && source.getAttribute('src') !== customUrl) {
-        source.setAttribute('src', customUrl);
-        video.load();
-      }
-      if (useCustom) video.play().catch(() => { /* Mobile browsers may require a user gesture. */ });
+    async function loadHeroImage() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient.from('site_content').select('content_key,content_value').in('content_key',['hero_image_mode','hero_image_url']);
+      if (error) { console.warn('Homepage image settings not loaded:', error.message); return; }
+      const values = new Map((data || []).map(row => [row.content_key, row.content_value]));
+      const customUrl = (values.get('hero_image_url') || '').trim();
+      const image = $('hero-background-image');
+      if (image && values.get('hero_image_mode') === 'custom' && customUrl) image.src = customUrl;
     }
 
     async function loadCmsText() {
@@ -1061,7 +882,6 @@
       if (error) { console.warn('Website text not loaded:', error.message); return; }
       const content = new Map((data || []).map(row => [row.content_key, row.content_value]));
       cmsTargets.forEach(el => { if (content.has(el.dataset.cmsKey)) el.textContent = content.get(el.dataset.cmsKey); });
-      applyHeroVideoSettings(content);
     }
 
     async function loadPhotos() {
@@ -1238,6 +1058,7 @@ function closePhotoModal() {
 
       // Load editable copy and gallery independently in the background.
       // These requests must never hold up rendering of the static website.
+      void loadHeroImage().catch(err => console.warn('Homepage image load failed:', err));
       void loadCmsText().catch(err => console.warn('Website text load failed:', err));
       void loadPhotos().catch(err => console.warn('Gallery load failed:', err));
     });
