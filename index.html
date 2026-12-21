@@ -497,7 +497,6 @@
    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center py-4">
      <div class="flex items-center nav-item-stagger">
-      <img src="https://lh3.googleusercontent.com/sitesv/AAzXCkf86__dnEPPG5R2RzIMp1che46eJ8Uvwm1oqqKAuQm1JLt851xxRl9Eb7WGaqYhS9Q6cuXmKKl6AyH-Hf5hcuLB5SrashWVwB1deLfHt2jN71isJ1JmrzooT6NNNTGO7vp615djBHYLDRObmgmeeX8s0sh_sV2R0z8Ne7H9m99A7Mj0bZVVEA3VGYk=w16383" alt="Majan Cooling Logo" class="w-10 h-10 object-contain mr-3 logo-bounce" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';">
       <div>
        <h1 id="company-name" class="text-xl font-bold text-gray-900">Majan Cooling</h1>
        <p id="tagline" class="text-xs text-gray-600">Professional AC Solutions</p>
@@ -525,13 +524,9 @@
   </header><!-- Hero Section -->
   <section id="home" class="mc-hero relative overflow-hidden">
    <div class="mc-hero-media" aria-hidden="true">
-    <!-- DEMO BACKGROUND: HVAC technician service footage. To use your own footage,
-         upload an MP4 to /assets/hero-video.mp4 and replace this iframe with:
-         <video class="mc-hero-video" autoplay muted loop playsinline poster="/assets/hero-poster.jpg">
-           <source src="/assets/hero-video.mp4" type="video/mp4">
-         </video>
-         Keep the video muted for reliable autoplay on mobile browsers. -->
-    <iframe class="mc-hero-video" src="https://www.youtube-nocookie.com/embed/fFW4zpAJh08?autoplay=1&mute=1&controls=0&loop=1&playlist=fFW4zpAJh08&playsinline=1&rel=0&modestbranding=1" title="Air conditioning technician service demonstration" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>
+    <video class="mc-hero-video" id="hero-background-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg" aria-label="Air conditioning service demonstration">
+      <source id="hero-background-source" src="https://videos.pexels.com/video-files/6195295/6195295-hd_1920_1080_25fps.mp4" type="video/mp4">
+     </video>
    </div>
    <div class="mc-hero-shade" aria-hidden="true"></div>
    <div class="mc-hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -1042,6 +1037,21 @@
       cmsTargets.forEach((el, index) => { el.dataset.cmsKey = 'copy_' + String(index + 1).padStart(3, '0'); });
     }
 
+    function applyHeroVideoSettings(content) {
+      const video = $('hero-background-video');
+      const source = $('hero-background-source');
+      if (!video || !source) return;
+      const mode = content.get('hero_video_mode') || 'demo';
+      const customUrl = (content.get('hero_video_url') || '').trim();
+      const demoUrl = 'https://videos.pexels.com/video-files/6195295/6195295-hd_1920_1080_25fps.mp4';
+      const selectedUrl = mode === 'custom' && customUrl ? customUrl : demoUrl;
+      if (source.getAttribute('src') !== selectedUrl) {
+        source.setAttribute('src', selectedUrl);
+        video.load();
+      }
+      video.play().catch(() => { /* Browser may require a user gesture; poster remains visible. */ });
+    }
+
     async function loadCmsText() {
       collectCmsTargets();
       if (!supabaseClient) return;
@@ -1049,6 +1059,7 @@
       if (error) { console.warn('Website text not loaded:', error.message); return; }
       const content = new Map((data || []).map(row => [row.content_key, row.content_value]));
       cmsTargets.forEach(el => { if (content.has(el.dataset.cmsKey)) el.textContent = content.get(el.dataset.cmsKey); });
+      applyHeroVideoSettings(content);
     }
 
     async function loadPhotos() {
