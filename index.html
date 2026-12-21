@@ -360,7 +360,7 @@
        <p id="tagline" class="text-xs text-gray-600">Professional AC Solutions</p>
       </div>
      </div><!-- Desktop Navigation -->
-     <div class="hidden md:flex items-center space-x-8">
+     <div class="hidden items-center space-x-8">
       <a href="#home" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Home</a> <a href="#services" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Services</a> <a href="#gallery" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Gallery</a> <a href="#about" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">About</a> <a href="#amc" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">AMC</a> <a href="#areas" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Areas</a> <a href="#reviews" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Reviews</a> <a href="#contact" class="nav-link nav-item-stagger text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative">Contact</a> <a href="tel:+96892820633" class="nav-item-stagger bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 shadow-sm hover:shadow-md hover:scale-105">Call Now</a>
      </div><!-- Mobile menu button -->
      <div class="nav-item-stagger">
@@ -1025,7 +1025,7 @@ function closePhotoModal() {
       // Mobile menu
       const mobileMenuButton = $('mobile-menu-button'); const mobileMenu = $('mobile-menu');
       if (mobileMenuButton && mobileMenu) mobileMenuButton.addEventListener('click', () => {
-        const open = mobileMenu.classList.contains('hidden');
+        const open = !mobileMenu.classList.contains('show');
         mobileMenu.classList.toggle('show', open); mobileMenuButton.classList.toggle('hamburger-active', open); mobileMenu.setAttribute('aria-hidden', String(!open));
         mobileMenuButton.setAttribute('aria-expanded', String(open));
         mobileMenuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
